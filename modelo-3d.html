@@ -377,7 +377,7 @@ function unit(g,v,y){const c3=v==='c3',H=c3?2.55:2.75;
   tray(g,X(4.95),Z(8.75),X(5.725),Z(9.725),y);screen(g,'z',X(4.95),Z(8.75),Z(9.725),y);screen(g,'x',Z(8.75),X(4.95),X(5.725),y);shead(g,X(5.4),y,Z(9.6));
   wc(g,X(3.69),y,Z(9.4),face('E'));vanity(g,X(4.75),y,Z(7.96),face('S'),.5);
   if(c3){
-  /* walking closet abierto (muro norte + cajonera oriente) */
+  /* walk-in closet abierto (muro norte + cajonera oriente) */
   B(g,X(3.7),y+2.0,Z(6.8),X(5.7),y+2.03,Z(7.35),M.woodF);B(g,X(3.7),y+1.82,Z(6.98),X(5.2),y+1.835,Z(7.0),M.steel);B(g,X(3.7),y+1.05,Z(6.98),X(5.2),y+1.065,Z(7.0),M.steel);
   for(let i=0;i<10;i++){const a=3.78+i*.14;B(g,X(a),y+1.0,Z(6.9),X(a+.07),y+1.78,Z(7.1),i%2?M.fabric:M.fabric2)}
   for(let i=0;i<8;i++){const a=3.78+i*.17;B(g,X(a),y+.2,Z(6.9),X(a+.09),y+1.0,Z(7.1),i%3?M.fabric2:M.linen)}
