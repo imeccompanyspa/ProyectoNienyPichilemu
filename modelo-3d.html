@@ -80,7 +80,7 @@ button{font:inherit;color:inherit}
 <ul>
 <li>Modelo de volumetría y materialidad del conjunto, elaborado por IMEC a partir de las plantas de anteproyecto.</li>
 <li>Elija una vista de la lista o gire el modelo libremente. Los botones superiores muestran la escena de noche, quitan las techumbres, abren la bodega de surf y separan los niveles.</li>
-<li>Puertas de acceso de vidrio con marco negro, igual que los ventanales.</li>
+<li>Puertas de acceso principales de vidrio con marco negro, igual que los ventanales; accesos traseros de Casa 1 y Casa 2 con puerta de terciado.</li>
 <li>Rev. 14-dic: Casa 1 con ducha del baño 1 junto al muro norte; Casa 2 con despensa abierta y puerta de acceso trasera; Casa 3 con walk-in closet.</li>
 <li>Alturas, pendientes y superficies se ajustarán en la etapa de validación arquitectónica.</li>
 </ul>
@@ -208,6 +208,7 @@ function opening(p,ax,c,t,q,y0,out){
     const e=.07,u=fb?q.a+.025:q.b-.025,th=X?(fb?Math.PI:0):(fb?Math.PI/2:-Math.PI/2);const pv=grp(p,X?u:c+e,y0+.02,X?c+e:u,th);B(pv,0,0,-.02,w,h,.02,M.ply);B(pv,w-.14,.95,.02,w-.05,1.0,.05,M.steel,false);return}
   const ya=y0+q.s,yb=y0+q.hd,F=.05;
   const P=(a,b,u0,u1,A,Bv,mat,cast=true)=>ax==='x'?B(p,a,A,c+u0,b,Bv,c+u1,mat,cast):B(p,c+u0,A,a,c+u1,Bv,b,mat,cast);
+  if(q.k==='pdoor'){/* puerta de acceso trasera de terciado: marco de madera, hoja ciega y manilla */P(q.a,q.a+F,-.05,.05,ya,yb,M.door);P(q.b-F,q.b,-.05,.05,ya,yb,M.door);P(q.a,q.b,-.05,.05,yb-F,yb,M.door);P(q.a+F,q.b-F,-.022,.022,ya,yb-F,M.ply);P(q.b-.16,q.b-.06,-.06,-.022,ya+1.0,ya+1.03,M.steel);P(q.b-.16,q.b-.06,.022,.06,ya+1.0,ya+1.03,M.steel);return}
   if(q.k==='door'){/* puerta de acceso de vidrio: marco negro, hoja termopanel y tirador vertical */P(q.a,q.a+F,-.04,.04,ya,yb,M.black);P(q.b-F,q.b,-.04,.04,ya,yb,M.black);P(q.a,q.b,-.04,.04,yb-F,yb,M.black);P(q.a+F,q.b-F,-.03,.03,ya,ya+.1,M.black);P(q.a+F,q.b-F,-.006,.006,ya+.1,yb-F,M.glass,false);P(q.b-.2,q.b-.17,-.08,-.05,ya+.75,ya+1.35,M.steel);P(q.b-.2,q.b-.17,.05,.08,ya+.75,ya+1.35,M.steel);return}
   P(q.a,q.a+F,-.03,.03,ya,yb,M.black);P(q.b-F,q.b,-.03,.03,ya,yb,M.black);P(q.a,q.b,-.03,.03,yb-F,yb,M.black);P(q.a,q.b,-.03,.03,ya,ya+F,M.black);
   const n=q.n||Math.max(q.k==='slide'?2:1,Math.round((q.b-q.a)/1.15));
@@ -280,7 +281,7 @@ function casa1(){const g=G.c1,y=FF,H=2.55;
   wall(g,'z',0,0,7.2,y,H,ET,{ext:1,out:-1,ops:[{a:.35,b:3.45,s:.05,hd:2.3,k:'slide',n:2,cur:1},{a:4.05,b:6.1,s:0,hd:2.3,k:'slide',n:2,cur:1},{a:6.1,b:7.0,s:0,hd:2.3,k:'door'}]});
   wall(g,'x',0,-.075,9.075,y,H,ET,{ext:1,out:-1,ops:[{a:3.15,b:3.95,s:1.6,hd:2.0,k:'glass'},{a:4.6,b:5.7,s:.9,hd:2.1,k:'glass'},{a:7.1,b:8.2,s:.9,hd:2.1,k:'glass'}]});
   wall(g,'z',9,0,7.2,y,H,ET,{ext:1,out:1,ops:[{a:3.6,b:4.4,s:1.65,hd:2.05,k:'glass'}]});
-  wall(g,'x',7.2,3.425,9.075,y,H,ET,{ext:1,out:1,ops:[{a:5.95,b:6.85,s:1.1,hd:2.05,k:'glass'},{a:7.95,b:8.85,s:0,hd:2.1,k:'door'}]});
+  wall(g,'x',7.2,3.425,9.075,y,H,ET,{ext:1,out:1,ops:[{a:5.95,b:6.85,s:1.1,hd:2.05,k:'glass'},{a:7.95,b:8.85,s:0,hd:2.1,k:'pdoor'}]});
   const yt=y+H;B(g,-.075,yt,0,.075,r1u(0),7.2,M.fibro);bandX(g,-.075,9.075,0,ET,yt,r1u,M.fibro);B(g,8.925,yt,0,9.075,r1u(9.075),7.2,M.fibro);bandX(g,3.425,9.075,7.2,ET,yt,r1u,M.fibro);
   const P=(ax,c,a0,a1,ops)=>wall(g,ax,c,a0,a1,y,CH,IT,{ops}),D=(a,b)=>({a,b,s:0,hd:2.05,k:'idoor'});
   /* según planta de Pablo (v20) */
@@ -354,7 +355,7 @@ function unit(g,v,y){const c3=v==='c3',H=c3?2.55:2.75;
   /* poniente: dorm 2 (corredera 2 hojas) | living (corredera+fijo + puerta de acceso) | dorm principal (corredera 2 hojas) */
   wall(g,'z',0,7.2,17.2,y,H,ET,{ext:1,out:-1,ops:[{a:Z(.35),b:Z(2.7),s:.05,hd:2.3,k:'slide',n:2,cur:1},{a:Z(3.28),b:Z(5.61),s:0,hd:2.3,k:'slide',n:2,cur:1},{a:Z(5.61),b:Z(6.51),s:0,hd:2.3,k:'door'},{a:Z(7.2),b:Z(9.55),s:.05,hd:2.3,k:'slide',n:2,cur:1}]});
   /* oriente: V4 baño 2, V5 logia, V6 cocina, V7 baño principal */
-  wall(g,'z',6,7.2,17.2,y,H,ET,{ext:1,out:1,ops:[{a:Z(.4),b:Z(1.2),s:1.65,hd:2.05,k:'glass'},{a:Z(1.85),b:Z(2.65),s:1.65,hd:2.05,k:'glass'},{a:Z(5.07),b:Z(6.02),s:1.1,hd:2.05,k:'glass'},...(c3?[]:[{a:Z(6.88),b:Z(7.68),s:0,hd:2.1,k:'door'}]),{a:Z(8.8),b:Z(9.6),s:1.65,hd:2.05,k:'glass'}]});
+  wall(g,'z',6,7.2,17.2,y,H,ET,{ext:1,out:1,ops:[{a:Z(.4),b:Z(1.2),s:1.65,hd:2.05,k:'glass'},{a:Z(1.85),b:Z(2.65),s:1.65,hd:2.05,k:'glass'},{a:Z(5.07),b:Z(6.02),s:1.1,hd:2.05,k:'glass'},...(c3?[]:[{a:Z(6.88),b:Z(7.68),s:0,hd:2.1,k:'pdoor'}]),{a:Z(8.8),b:Z(9.6),s:1.65,hd:2.05,k:'glass'}]});
   awn(g,'z',6,Z(.4),Z(.8),y+2.05,.4,1);awn(g,'z',6,Z(1.85),Z(2.25),y+2.05,.4,1);awn(g,'z',6,Z(5.07),Z(6.02),y+2.05,.5,1);awn(g,'z',6,Z(8.8),Z(9.2),y+2.05,.4,1);
   if(c3)wall(g,'x',7.2,-.075,6.075,y,H,ET,{ext:1,out:-1});else wall(g,'x',7.2,-.075,6.075,y,H,ET,{ext:1,out:-1});
   wall(g,'x',17.2,-.075,6.075,y,H,ET,{ext:1,out:1});
